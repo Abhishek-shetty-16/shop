@@ -1,0 +1,215 @@
+Sweet Shop Management System - Directory Structure
+===================================================
+
+project/
+│
+├── 📚 Documentation Files (Start Here!)
+│   ├── START_HERE.md ⭐             # Read this first!
+│   ├── QUICKSTART.md                # 5-minute setup
+│   ├── README.md                    # Full documentation
+│   ├── PROJECT_OVERVIEW.md          # Architecture guide
+│   ├── PROJECT_SUMMARY.md           # Stats & metrics
+│   ├── GIT_COMMIT_GUIDE.md          # Version control guide
+│   ├── COMPLETED_CHECKLIST.md       # Requirements verification
+│   └── DIRECTORY_STRUCTURE.txt      # This file
+│
+├── 🔧 Configuration Files
+│   ├── .env                         # Frontend environment variables
+│   ├── .gitignore                   # Git ignore rules
+│   ├── package.json                 # Node.js dependencies
+│   ├── package-lock.json            # Dependency lock file
+│   ├── tsconfig.json                # TypeScript config (root)
+│   ├── tsconfig.app.json            # TypeScript config (app)
+│   ├── tsconfig.node.json           # TypeScript config (node)
+│   ├── vite.config.ts               # Vite bundler config
+│   ├── tailwind.config.js           # Tailwind CSS config
+│   ├── postcss.config.js            # PostCSS config
+│   ├── eslint.config.js             # ESLint config
+│   └── index.html                   # HTML entry point
+│
+├── 🖥️ Backend (FastAPI + Python)
+│   ├── backend/
+│   │   ├── .env                     # Backend environment variables
+│   │   ├── .gitignore               # Backend git ignore
+│   │   ├── requirements.txt         # Python dependencies
+│   │   ├── pytest.ini               # Pytest configuration
+│   │   ├── conftest.py              # Pytest fixtures
+│   │   ├── run.sh ⚡                # Quick start script
+│   │   ├── seed_data.py             # Database seeding script
+│   │   │
+│   │   ├── app/                     # Main application
+│   │   │   ├── __init__.py
+│   │   │   ├── main.py ⭐          # FastAPI app entry point
+│   │   │   ├── config.py            # Configuration settings
+│   │   │   ├── database.py          # Supabase connection
+│   │   │   │
+│   │   │   ├── api/                 # API Routes Layer
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── auth.py          # POST /api/auth/register, /login
+│   │   │   │   ├── sweets.py        # Sweet CRUD + search endpoints
+│   │   │   │   └── dependencies.py  # Auth middleware
+│   │   │   │
+│   │   │   ├── services/            # Business Logic Layer
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── auth_service.py  # Authentication logic
+│   │   │   │   └── sweet_service.py # Sweet management logic
+│   │   │   │
+│   │   │   └── models/              # Data Models Layer
+│   │   │       ├── __init__.py
+│   │   │       └── schemas.py       # Pydantic data models
+│   │   │
+│   │   └── tests/                   # Test Suite (TDD)
+│   │       ├── __init__.py
+│   │       ├── test_auth.py ⭐     # Authentication tests
+│   │       └── test_sweets.py       # Sweet management tests
+│
+├── 🎨 Frontend (React + TypeScript)
+│   ├── src/
+│   │   ├── main.tsx ⭐             # React entry point
+│   │   ├── App.tsx                  # Root component
+│   │   ├── index.css                # Global styles
+│   │   ├── vite-env.d.ts            # Vite types
+│   │   │
+│   │   ├── components/              # React Components
+│   │   │   ├── Dashboard.tsx ⭐    # Main app dashboard
+│   │   │   ├── Login.tsx            # Login form
+│   │   │   ├── Register.tsx         # Registration form
+│   │   │   ├── SweetCard.tsx        # Individual sweet display
+│   │   │   ├── SweetModal.tsx       # Add/Edit sweet modal
+│   │   │   └── SearchBar.tsx        # Search & filter UI
+│   │   │
+│   │   ├── contexts/                # React Context
+│   │   │   └── AuthContext.tsx ⭐  # Global auth state
+│   │   │
+│   │   └── lib/                     # Utilities
+│   │       ├── api.ts ⭐           # API client service
+│   │       └── supabase.ts          # Supabase client
+│   │
+│   └── dist/                        # Build output (generated)
+│       ├── index.html
+│       └── assets/
+│
+├── 🗄️ Database (Supabase - PostgreSQL)
+│   └── supabase/
+│       └── migrations/              # Database migrations
+│           └── (auto-generated migration files)
+│
+├── 📦 Dependencies
+│   └── node_modules/                # npm packages (generated)
+│
+└── 🔨 Utility Scripts
+    └── verify_setup.sh              # Setup verification script
+
+===================================================
+Key Files Reference
+===================================================
+
+🚀 To Start Backend:
+   backend/run.sh
+   OR
+   cd backend && uvicorn app.main:app --reload
+
+🚀 To Start Frontend:
+   npm run dev
+
+🧪 To Run Tests:
+   cd backend && pytest           # Backend tests
+   npm run typecheck              # Type checking
+   npm run build                  # Build test
+
+📊 Project Stats:
+   - Backend Files: 18 Python files
+   - Frontend Files: 11 TypeScript/TSX files
+   - Test Files: 2 test suites
+   - Documentation: 8 files
+   - Database Tables: 3 with RLS policies
+   - API Endpoints: 10 RESTful endpoints
+   - Components: 7 React components
+
+===================================================
+API Endpoints Overview
+===================================================
+
+Authentication:
+   POST   /api/auth/register
+   POST   /api/auth/login
+
+Sweets (Protected):
+   GET    /api/sweets
+   GET    /api/sweets/search
+   GET    /api/sweets/{id}
+   POST   /api/sweets              (Admin)
+   PUT    /api/sweets/{id}         (Admin)
+   DELETE /api/sweets/{id}         (Admin)
+
+Inventory (Protected):
+   POST   /api/sweets/{id}/purchase
+   POST   /api/sweets/{id}/restock (Admin)
+
+===================================================
+Database Schema Overview
+===================================================
+
+profiles
+   - id (uuid, PK)
+   - email (text, unique)
+   - full_name (text)
+   - is_admin (boolean)
+   - created_at (timestamptz)
+
+sweets
+   - id (uuid, PK)
+   - name (text)
+   - category (text)
+   - price (numeric)
+   - quantity (integer)
+   - description (text)
+   - image_url (text)
+   - created_at (timestamptz)
+   - updated_at (timestamptz)
+
+purchase_history
+   - id (uuid, PK)
+   - user_id (uuid, FK)
+   - sweet_id (uuid, FK)
+   - quantity (integer)
+   - total_price (numeric)
+   - purchased_at (timestamptz)
+
+===================================================
+Technology Stack
+===================================================
+
+Backend:
+   - FastAPI (Python web framework)
+   - Supabase (PostgreSQL database)
+   - Pydantic (Data validation)
+   - python-jose (JWT tokens)
+   - pytest (Testing)
+
+Frontend:
+   - React (UI library)
+   - TypeScript (Type safety)
+   - Vite (Build tool)
+   - Tailwind CSS (Styling)
+   - Lucide React (Icons)
+
+Database:
+   - PostgreSQL (via Supabase)
+   - Row Level Security (RLS)
+   - JWT Authentication
+
+===================================================
+
+Legend:
+   ⭐ = Most important files to review
+   ⚡ = Quick start scripts
+   📚 = Documentation
+   🔧 = Configuration
+   🖥️ = Backend code
+   🎨 = Frontend code
+   🗄️ = Database
+   📦 = Dependencies
+   🔨 = Utilities
+
+===================================================
